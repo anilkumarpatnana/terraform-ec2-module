@@ -44,3 +44,8 @@ variable "ec2_tags" {
     type  = map
   
 }
+
+variable "iam_instance_profile" {
+  type    = string
+  default = null
+}
