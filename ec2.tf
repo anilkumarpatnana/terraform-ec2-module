@@ -9,4 +9,14 @@ resource "aws_instance" "main" {
         Name = "${local.common_name}-${var.instance_name}"
     })
 
+
+    dynamic "root_block_device" {
+    for_each = var.root_block_device != null ? [var.root_block_device] : []
+    content {
+      volume_type           = root_block_device.value.volume_type
+      volume_size           = root_block_device.value.volume_size
+      delete_on_termination = root_block_device.value.delete_on_termination
+      encrypted             = root_block_device.value.encrypted
+    }
+
 }

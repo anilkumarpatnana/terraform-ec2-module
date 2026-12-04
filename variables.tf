@@ -49,3 +49,14 @@ variable "iam_instance_profile" {
   type    = string
   default = null
 }
+
+variable "root_block_device" {
+  description = "Configuration block to customize details about the root block device of the instance"
+  type = object({
+    volume_type           = optional(string, "gp3")
+    volume_size           = optional(number, 50)
+    delete_on_termination = optional(bool, true)
+    encrypted             = optional(bool, true)
+  })
+  default = null
+}
